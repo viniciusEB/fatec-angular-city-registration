@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadastro de Cidade</title>
+
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-building"></i> Cadastro de Cidades
+            </a>
+        </div>
+    </nav>
+
+    <div class="container-lg my-5">
+
+        <div class="card shadow-lg p-4 mb-5">
+            <h2 class="text-center mb-4">
+                <i class="bi bi-pencil-square"></i> Cadastro de Cidade
+            </h2>
+            <form [formGroup]="FormGroupCidade" class="row g-3">
+
+                <div class="col-md-2 form-floating">
+                    <input formControlName="id" type="text" class="form-control" id="inputId" placeholder="Id">
+                    <label for="inputId">Id</label>
+                </div>
+
+                <div class="col-md-5 form-floating">
+                    <input formControlName="name" type="text" class="form-control" id="inputName" placeholder="Nome">
+                    <label for="inputName">Nome</label>
+                </div>
+
+                <div class="col-md-5 form-floating">
+                    <input formControlName="state" type="text" class="form-control" id="inputState"
+                        placeholder="Estado">
+                    <label for="inputState">Estado</label>
+                </div>
+
+                <div class="col-md-6 form-floating">
+                    <input formControlName="population" type="text" class="form-control" id="inputPopulation"
+                        placeholder="População">
+                    <label for="inputPopulation">População</label>
+                </div>
+
+                <div class="col-md-6 form-floating">
+                    <input formControlName="region" type="text" class="form-control" id="inputRegion"
+                        placeholder="Região">
+                    <label for="inputRegion">Região</label>
+                </div>
+
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-primary px-4" (click)="cadastrar()">
+                        <i class="bi bi-save"></i> Cadastrar
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card shadow-sm mb-5">
+            <div class="card-header bg-primary text-white">
+                <i class="bi bi-list-ul"></i> Lista de Cidades (Tabela) - {{ cidades.length }}
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped table-hover mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Id</th>
+                            <th>Nome</th>
+                            <th>Estado</th>
+                            <th>População</th>
+                            <th>Região</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let p of cidades">
+                            <th scope="row">{{p.id}}</th>
+                            <td>{{p.name}}</td>
+                            <td>{{p.state}}</td>
+                            <td>{{p.population | number}}</td>
+                            <td>{{p.region}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <h3 class="mb-3"><i class="bi bi-grid-3x3-gap"></i> Lista de Cidades (Cards)</h3>
+        <div class="row">
+            <div class="col-md-4 mb-3" *ngFor="let c of cidades">
+                <div class="card border-0 shadow-lg h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">
+                            <i class="bi bi-geo-alt-fill"></i> {{ c.name }} - {{ c.state }}
+                        </h5>
+                        <p class="card-text">
+                            <strong>ID:</strong> {{ c.id }} <br>
+                            <strong>População:</strong> {{ c.population | number }} <br>
+                            <strong>Região:</strong> {{ c.region }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
